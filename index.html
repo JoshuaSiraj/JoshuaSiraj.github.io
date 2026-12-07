@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joshua Siraj</title>
+<meta name="description" content="Joshua Siraj researches how LLM agents can move radiation therapy and medical imaging in cancer care forward, and what it takes for clinicians to trust them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f7f9; --ink: #18212b; --muted: #5a6573; --faint: #8a94a1; --rule: #dde2e8; --body: #c9d0d8;
+    --data: #2f7fd1; --check: #1a9a70; --bias: #c8457a;
+    --serif: "Source Serif 4", Charter, Georgia, serif;
+    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151b22; --ink: #e6ebf0; --muted: #a2adba; --faint: #76818e; --rule: #29323d; --body: #3a4552;
+      --data: #5fa3e8; --check: #3fbf93; --bias: #e0709c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18.5px/1.72 var(--serif); }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; border-radius: 2px; }
+
+  .page { max-width: 920px; margin: 0 auto; padding: 64px 28px 96px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; margin-bottom: 64px; }
+  .hero h1 { font: 600 2.6rem/1.05 var(--sans); letter-spacing: -0.025em; margin: 0 0 24px; }
+  .role { font: 400 0.92rem/1.5 var(--sans); color: var(--muted); margin: 0 0 28px; }
+  .lede { font-size: 1.32rem; line-height: 1.5; margin: 0 0 24px; }
+  .legend { list-style: none; padding: 0; margin: 0 0 24px; font: 400 0.92rem/1.5 var(--sans); color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+  .legend svg { flex: none; }
+  .links { font: 500 0.95rem var(--sans); display: flex; gap: 22px; }
+  .slice { width: 100%; height: auto; }
+  .slice path { fill: none; stroke-linejoin: round; }
+  .slice path.fill { fill-opacity: 0.16; }
+  @media (prefers-reduced-motion: no-preference) {
+    .slice .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 1.6s cubic-bezier(.6,0,.2,1) forwards; }
+    .slice .d2 { animation-delay: .35s; } .slice .d3 { animation-delay: .7s; } .slice .d4 { animation-delay: 1.05s; }
+    .slice .fill { animation: trace 1.6s cubic-bezier(.6,0,.2,1) forwards, tint .8s ease-out 1.4s backwards; }
+    .slice .d3.fill { animation-delay: .7s, 1.6s; } .slice .d4.fill { animation-delay: 1.05s, 1.8s; }
+    .slice .d2.fill { animation-delay: .35s, 1.4s; }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+    @keyframes tint { from { fill-opacity: 0; } }
+  }
+
+  /* story */
+  .row { display: grid; grid-template-columns: minmax(0, 600px) 220px; column-gap: 48px; }
+  .row > p { margin: 0 0 1.15em; }
+  .note { font: 400 0.84rem/1.45 var(--sans); color: var(--muted); padding-top: 4px; border-top: 2px solid var(--c, var(--rule)); align-self: start; margin-bottom: 1.15em; }
+  .note b { display: block; font: 500 1.45rem/1.2 var(--sans); color: var(--c, var(--ink)); letter-spacing: -0.01em; margin: 6px 0 2px; }
+  .note a { display: inline-block; margin-top: 6px; color: var(--ink); }
+  .data { --c: var(--data); } .check { --c: var(--check); } .bias { --c: var(--bias); }
+
+  h2 { font: 600 1.18rem/1.3 var(--sans); letter-spacing: -0.01em; margin: 52px 0 14px; display: flex; align-items: center; gap: 10px; max-width: 600px; }
+  h2 svg { flex: none; }
+
+  /* publications */
+  .pubs { max-width: 600px; font-family: var(--sans); }
+  .pubs div { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 0.96rem; line-height: 1.45; }
+  .pubs span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+  footer { margin-top: 56px; font: 400 0.85rem/1.5 var(--sans); color: var(--muted); max-width: 600px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 8px; }
+    .hero .slice { max-width: 240px; order: -1; margin-bottom: 8px; }
+    .row { grid-template-columns: 1fr; }
+    .note { border-top: 0; border-left: 2px solid var(--c, var(--rule)); padding: 0 0 0 14px; margin: -0.3em 0 1.6em; }
+    .note b { margin-top: 0; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17.5px; }
+    .page { padding: 40px 20px 72px; }
+    .hero h1 { font-size: 2.1rem; }
+    .lede { font-size: 1.18rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div>
+      <h1>Joshua Siraj</h1>
+      <p class="lede">I want to find out how large language model agents can move radiation therapy and medical imaging in cancer care forward, and what it takes for clinicians to trust them.</p>
+      <ul class="legend">
+        <li><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--data)" stroke-width="2"/></svg>It works from the right data</li>
+        <li><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--check)" stroke-width="2"/></svg>Its actions can be checked</li>
+        <li><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--bias)" stroke-width="2"/></svg>Its outputs are tested for bias</li>
+      </ul>
+      <nav class="links"><a href="https://github.com/JoshuaSiraj">GitHub</a><a href="https://linkedin.com/in/joshua-siraj">LinkedIn</a></nav>
+    </div>
+
+    <svg class="slice" viewBox="0 0 320 240" role="img" aria-labelledby="slice-t">
+      <title id="slice-t">An outlined chest CT slice: two lungs, the heart, the spine and the spinal cord, with the lungs and cord in the colors of the three trust themes</title>
+      <path class="draw" pathLength="1" stroke="var(--body)" stroke-width="2" d="M160 20 C215 18 262 34 288 70 C308 98 312 140 300 172 C290 198 266 214 236 218 C214 221 196 214 182 220 C172 224 166 230 160 230 C154 230 148 224 138 220 C124 214 106 221 84 218 C54 214 30 198 20 172 C8 140 12 98 32 70 C58 34 105 22 160 20 Z"/>
+      <path class="draw" pathLength="1" stroke="var(--body)" stroke-width="1.5" d="M148 96 C166 88 190 98 198 116 C204 134 194 152 178 158 C162 164 144 156 138 142 C132 126 134 104 148 96 Z"/>
+      <path class="draw" pathLength="1" stroke="var(--body)" stroke-width="1.5" d="M160 166 C173 166 181 173 181 183 C181 193 173 199 160 199 C147 199 139 193 139 183 C139 173 147 166 160 166 Z"/>
+      <path class="draw d2 fill" pathLength="1" stroke="var(--data)" fill="var(--data)" stroke-width="2.5" d="M120 50 C96 46 68 58 52 82 C38 104 36 138 44 164 C52 188 74 200 98 198 C118 196 132 186 136 170 C140 152 132 140 132 124 C132 104 142 88 140 70 C138 58 132 51 120 50 Z"/>
+      <path class="draw d3 fill" pathLength="1" stroke="var(--check)" fill="var(--check)" stroke-width="2.5" d="M200 50 C224 46 252 58 268 82 C282 104 284 138 276 164 C268 188 246 200 222 198 C204 196 192 188 188 176 C186 166 192 158 200 152 C212 142 214 126 204 114 C194 102 182 96 182 80 C182 62 188 52 200 50 Z"/>
+      <path class="draw d4 fill" pathLength="1" stroke="var(--bias)" fill="var(--bias)" stroke-width="2.5" d="M160 204 C166 204 170 208 170 213 C170 218 166 221 160 221 C154 221 150 218 150 213 C150 208 154 204 160 204 Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <div class="row">
+      <p>In October 2023, as an undergraduate, I gave my first research talk, titled “Empowering Radiation Therapy: Innovations in Deep Learning for Medical Imaging Segmentation.” The task was neck-level segmentation with only 45 labelled scans and limited compute, so instead of training from scratch I started from pretrained models, which reached the same accuracy in about a third of the training epochs.</p>
+      <div></div>
+    </div>
+    <div class="row">
+      <p>Since then, machine-checked proofs developed with AI have been claimed for versions of the Riemann hypothesis and the Navier–Stokes problem, two problems I had studied on my own and had assumed would stay unsolved for years. Both came from LLMs, the same kind of model that can now read a patient's notes, call imaging tools, and edit a segmentation in the software a clinician uses. Yet the old limits have not gone away: clinical data is still scarce and messy, outputs are still hard for a person to check, and models still fail for some patients. That is why trust, for me, comes down to those three things.</p>
+      <div></div>
+    </div>
+
+    <h2>How I got here</h2>
+    <div class="row">
+      <p>I started in 2023 by teaching myself to train a segmentation model on public cancer imaging data and sending it to a PhD student in the BHK Lab at Princess Margaret Cancer Centre, which led to an undergraduate research position. When he went on leave that fall, I took over his projects. One was deploying our neck-level model and an organ-at-risk model for an oncologist, which meant rebuilding the inference for the clinic's CPU-only hardware: my first lesson that a model that works is not yet a model that works in the clinic.</p>
+      <div></div>
+    </div>
+    <div class="row">
+      <p>Another was SCARF, a framework for benchmarking open-source models that segment 19 organs in head and neck cancer, built for reproducibility and clinical acceptability. Alongside geometric metrics, it uses blinded expert review: four head and neck experts rated the best of the 12 models acceptable for planning with only minor edits for 16 of 19 organs. The field had moved on by the time we revised it, so I reran the experiments, trained newer models for the comparison, and wrote the revision. It became my first journal article.</p>
+      <aside class="note"><b>16 of 19</b>organs rated acceptable for planning with minor edits, by four blinded experts<br><a href="https://github.com/bhklab/SCARF">bhklab/SCARF</a></aside>
+    </div>
+
+    <h2><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--bias)" stroke-width="2"/></svg>Testing for bias</h2>
+    <div class="row">
+      <p>Foundation models are meant to generalize across tasks and patients, but whether they reduce the subgroup biases of task-specific models was unclear, so I tested MedSAM2. On 150 patients from a public head and neck dataset, across 19 organs, it reached a mean Dice above 0.70 but did not remove bias. Some gaps persisted: both MedSAM2 and nnU-Net did worse on the mandible for male patients. Others shifted: MedSAM2 showed an age gap on the spinal cord that nnU-Net did not, and nnU-Net a sex gap on the lips. Which biases survive is hard to predict. Agents that make predictions themselves will need the same scrutiny.</p>
+      <aside class="note bias"><b>Dice &gt; 0.70</b>on average across 150 patients, yet subgroup gaps remained<br><a href="https://doi.org/10.1016/j.esmorw.2025.100597">ESMO AI 2025 abstract</a></aside>
+    </div>
+
+    <h2><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--data)" stroke-width="2"/></svg>The right data</h2>
+    <div class="row">
+      <p>Studies like that one begin by rebuilding the same data pipeline, because public cancer imaging is spread across many archives and formats. I lead Med-ImageNet, which indexes 138 public collections (463,322 images, 40 TB, 22 modalities) and turns them into AI-ready data through Med-ImageTools, a processing library whose 2.0 version I co-designed.</p>
+      <aside class="note data"><b>138 collections</b>463,322 images, 40 TB, 22 modalities<br><a href="https://github.com/bhklab/med-imagenet">bhklab/med-imagenet</a><br><a href="https://github.com/bhklab/med-imagetools">bhklab/med-imagetools</a></aside>
+    </div>
+    <div class="row">
+      <p>On my data science team, every new clinical question meant new scripts to analyze data, train a model and explain it, so I led JARVAIS, an open-source package that turns those steps into one configuration-driven workflow. Predicting emergency visits within 30 days during cancer treatment, it matched a hand-built model in under 30 minutes. To make it usable without coding, I built LLM agents that write validated configurations instead of code. On five public oncology datasets they matched or beat state-of-the-art AutoML systems, with markedly lower run-to-run variance.</p>
+      <aside class="note data"><b>0.70 vs 0.69</b>AUROC against a hand-built model, in under 30 minutes<br><a href="https://github.com/pmcdi/jarvais">pmcdi/jarvais</a></aside>
+    </div>
+
+    <h2><svg width="18" height="14" aria-hidden="true"><ellipse cx="9" cy="7" rx="7.5" ry="5.5" fill="none" stroke="var(--check)" stroke-width="2"/></svg>Checkable actions</h2>
+    <div class="row">
+      <p>Most recently, I have worked with a University of Waterloo group on MedDataOS, a system where a user asks questions about one patient's records and LLM agents answer, citing the files they used. When we connected agents to it, they failed on messy clinical data. Following work showing that agents querying biological databases became accurate and repeatable once given a deterministic retrieval tool, I built med-datactrl, a data layer that lets an agent open a patient folder, discover its scans, tables and notes, and fetch only a bounded slice of each. In a proof of concept on 15 questions about three public imaging cases, GPT-5 answered all 15 correctly with it and 9 without it.</p>
+      <aside class="note check"><b>15 vs 9</b>of 15 questions answered correctly by GPT-5, with and without med-datactrl<br><a href="https://github.com/pmcdi/med-datactrl">pmcdi/med-datactrl</a></aside>
+    </div>
+    <div class="row">
+      <p>In MedDataOS itself, I built the interface that lets outside agents plug in, checks that send an answer back for correction unless every citation points to a file the agent actually opened, and a DICOM agent that analyzes scan volumes in a sandbox.</p>
+      <aside class="note check"><a href="https://github.com/pmcdi/MedDataOS">pmcdi/MedDataOS</a></aside>
+    </div>
+
+    <h2>What's next</h2>
+    <div class="row">
+      <p>Since 2025 I have built and run IterSeg, a human-in-the-loop segmentation project. Each round, an nnU-Net model predicts thoracic lymph-node stations on CT scans of new patients, experts correct the predictions, and their corrections become training data for the next model. Performance has risen steadily with each round. Next, I want to benchmark how LLM agents perform when they make those corrections in place of the experts, and from there take on tasks that span a patient's scans, notes and records, with every action traceable to the data it used.</p>
+      <aside class="note"><b>0.4 → 0.7</b>Dice, rising round by round<br><a href="https://github.com/pmcdi/IterSeg">pmcdi/IterSeg</a></aside>
+    </div>
+    <div class="row">
+      <p>When I graduated in 2024, my job already had me working on meaningful, hard problems, often on my own. At the Geoffrey Hinton Lectures in November 2026, watching researchers present work they had followed deeply, I realized I wanted to go that deep on problems of my own. These are the kind I like most: unknown, with methods that may not work, and room for creativity.</p>
+      <div></div>
+    </div>
+    <div class="row">
+      <p>My first talk was about empowering radiation therapy. I want to keep doing that, with far more powerful tools.</p>
+      <div></div>
+    </div>
+
+    <h2>Publications</h2>
+    <div class="pubs">
+      <div><a href="https://doi.org/10.1016/j.phro.2026.101015">Auto-segmentation of organs-of-interest clinical acceptability &amp; reproducibility framework in head and neck cancer</a><span>Physics and Imaging in Radiation Oncology, 2026. Co-first author.</span></div>
+      <div><a href="https://doi.org/10.1016/S0167-8140(26)03690-X">Med-ImageNet: A standardized resource for AI-ready oncology imaging</a><span>ESTRO 2026. First author, 15-minute oral highlight.</span></div>
+      <div><a href="https://doi.org/10.1016/j.esmorw.2025.100597">Persistent bias in head and neck segmentation: Evidence from MedSAM2</a><span>ESMO AI &amp; Digital Oncology Congress 2025. First author.</span></div>
+      <div><a href="https://doi.org/10.1158/1557-3265.AIMACHINE-B001">JARVAIS: A modular framework to standardize machine learning workflows in oncology</a><span>AACR Special Conference on AI and Machine Learning 2025. First author.</span></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
